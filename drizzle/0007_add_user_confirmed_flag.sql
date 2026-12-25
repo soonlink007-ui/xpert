@@ -1,0 +1,1 @@
+ALTER TABLE saved_items ADD COLUMN user_confirmed INTEGER NOT NULL DEFAULT 1;

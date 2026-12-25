@@ -1,0 +1,111 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1797974440833,
+      "tag": "0001_initial",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1797974440833,
+      "tag": "0002_xpert_tables",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1797974806142,
+      "tag": "0003_add_interests_and_offline_collection",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1797975160800,
+      "tag": "0004_add_saved_views",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1797976620926,
+      "tag": "0005_add_refine_reason_to_interest_hits",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1797982590280,
+      "tag": "0006_add_insert_provenance_fields",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1797982806762,
+      "tag": "0007_add_user_confirmed_flag",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1797983173859,
+      "tag": "0008_add_confirm_status_three_states",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1797983588803,
+      "tag": "0009_watch_account_auto_save_new_posts",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1797984074594,
+      "tag": "0010_interest_collect_params",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1797984231352,
+      "tag": "0011_interest_scope_terms",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "6",
+      "when": 1797985150653,
+      "tag": "0012_add_collect_interval_hours_to_interests",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1797987107630,
+      "tag": "0013_remove_watched_topics_duplicate_of_interests",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "6",
+      "when": 1797987633113,
+      "tag": "0014_add_collect_selected_to_interests",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "6",
+      "when": 1798177001965,
+      "tag": "0015_add_media_links_and_score_breakdown",
+      "breakpoints": true
+    }
+  ]
+}

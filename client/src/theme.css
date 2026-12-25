@@ -1,0 +1,237 @@
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+}
+
+/* 配色按 X App 风格：黑/白底 + X 蓝主色。默认黑夜模式；小齿轮设置里可切白天模式，整个版面一起变 */
+:root {
+  color-scheme: dark;
+  --bg: #000000;
+  --surface: #16181c;
+  --text: #e7e9ea;
+  --dim: #71767b;
+  --border: #2f3336;
+  --accent: #1d9bf0;
+  --accent-soft: rgba(29, 155, 240, 0.15);
+  --on-accent: #ffffff;
+  --ink: #eff3f4;
+  --on-ink: #0f1419;
+  --amber: #f59e0b;
+  --radius: 14px;
+  --header-bg: #000000;
+  --header-text: #e7e9ea;
+  --header-dim: #71767b;
+  --header-pill-bg: #202327;
+  --header-pill-text: #e7e9ea;
+  --header-active-bg: #eff3f4;
+  --header-active-text: #0f1419;
+  --search-bg: #202327;
+  --search-text: #e7e9ea;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f7f9f9;
+  --surface: #ffffff;
+  --text: #0f1419;
+  --dim: #536471;
+  --border: #e6ecf0;
+  --accent: #1d9bf0;
+  --accent-soft: rgba(29, 155, 240, 0.1);
+  --on-accent: #ffffff;
+  --ink: #0f1419;
+  --on-ink: #ffffff;
+  --amber: #d97706;
+  --header-bg: #ffffff;
+  --header-text: #0f1419;
+  --header-dim: #536471;
+  --header-pill-bg: #eff3f4;
+  --header-pill-text: #0f1419;
+  --header-active-bg: #0f1419;
+  --header-active-text: #ffffff;
+  --search-bg: #eff3f4;
+  --search-text: #0f1419;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+body {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.mono {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.25rem;
+  }
+}
+
+/* 搜索结果的小勾选框：抵掉触摸屏上勾选框的最小尺寸，点按范围由 label 内边距保证 */
+input[type="checkbox"].compact-checkbox {
+  min-width: 1rem;
+  min-height: 1rem;
+}
+label:has(> input[type="checkbox"].compact-checkbox) {
+  min-height: 0;
+}
+
+/* 聊天小窗口从下边缘弹出 */
+@keyframes chat-panel-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+.chat-panel {
+  animation: chat-panel-up 0.22s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .chat-panel { animation: none; }
+}
+
+/* 真气泡：半透明、带反光和淡淡彩虹光晕，没有边框，不挡字 */
+.soap-bubble {
+  border: none;
+  outline: none;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 26%, rgba(255,255,255,0.7) 0 5%, rgba(255,255,255,0.12) 12%, transparent 27%),
+    radial-gradient(circle at 74% 80%, rgba(125,211,252,0.14), transparent 48%),
+    radial-gradient(circle at 22% 82%, rgba(249,168,212,0.13), transparent 48%),
+    radial-gradient(circle at 82% 22%, rgba(253,224,71,0.08), transparent 42%),
+    radial-gradient(circle at 50% 50%, rgba(255,255,255,0), rgba(255,255,255,0.03) 76%, rgba(255,255,255,0.12) 100%);
+  box-shadow:
+    inset 0 0 12px rgba(255,255,255,0.3),
+    inset -7px -9px 15px rgba(125,211,252,0.1),
+    inset 7px 9px 15px rgba(249,168,212,0.08),
+    0 6px 18px rgba(0,0,0,0.10);
+  animation: soap-bubble-breathe 3.2s ease-in-out infinite;
+}
+.soap-bubble:focus { outline: none; }
+.soap-bubble:focus-visible {
+  box-shadow:
+    inset 0 0 12px rgba(255,255,255,0.7),
+    inset -7px -9px 15px rgba(125,211,252,0.28),
+    inset 7px 9px 15px rgba(249,168,212,0.22),
+    0 0 0 2px rgba(113,113,122,0.55),
+    0 6px 18px rgba(0,0,0,0.12);
+}
+@keyframes soap-bubble-breathe {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.12); }
+}
+/* 拖动时像真气泡一样软软地抖 */
+.soap-bubble-dragging {
+  animation: soap-bubble-wobble 0.42s ease-in-out infinite alternate;
+}
+@keyframes soap-bubble-wobble {
+  from { transform: scale(1.09, 0.92) rotate(-4deg); border-radius: 46% 54% 52% 48%; }
+  to { transform: scale(0.93, 1.1) rotate(4deg); border-radius: 54% 46% 47% 53%; }
+}
+/* 松手时弹一下 */
+.soap-bubble-pop {
+  animation: soap-bubble-pop 0.5s ease-out;
+}
+@keyframes soap-bubble-pop {
+  0% { transform: scale(1.12, 0.88); }
+  35% { transform: scale(0.92, 1.1); }
+  60% { transform: scale(1.05, 0.96); }
+  80% { transform: scale(0.98, 1.03); }
+  100% { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .soap-bubble, .soap-bubble-dragging, .soap-bubble-pop { animation: none; }
+}
+
+/* 搜索输入框点按时不要蓝色外框 */
+input.no-focus-ring:focus,
+input.no-focus-ring:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+/* 搜索条压矮：输入框和搜索按钮的最小高度收小 */
+input.compact-search-input {
+  min-height: 2rem;
+}
+button.compact-search-btn {
+  min-height: 2rem;
+}
+
+/* 四个模块统一紧凑：按钮和输入框的最小高度收小，版面不松散 */
+.compact-btn {
+  min-height: 2rem;
+}
+.compact-input {
+  min-height: 2rem;
+}
+
+/* 离线提炼搜集参数区再收紧一档：行距和每行高度都缩，省显示空间 */
+.compact-btn-sm {
+  min-height: 1.75rem;
+}
+.compact-input-sm {
+  min-height: 1.75rem;
+}
+/* 数字框缩窄后藏起上下小箭头，两位数才看得清 */
+input[type="number"].compact-input-sm {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+input[type="number"].compact-input-sm::-webkit-outer-spin-button,
+input[type="number"].compact-input-sm::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* X 风格点缀：勾选框和输入框聚焦边框用 X 蓝 */
+input[type="checkbox"] {
+  accent-color: var(--accent);
+}
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--accent);
+}
+
+/* 顶部动态信息栏：跑马灯慢慢滚，点一下暂停 */
+@keyframes info-ticker-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.info-ticker-track {
+  animation: info-ticker-scroll linear infinite;
+}
+.info-ticker-mask {
+  mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .info-ticker-track { animation: none; }
+}

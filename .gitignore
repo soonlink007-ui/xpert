@@ -1,0 +1,24 @@
+# 私人数据与数据库，永不进仓库
+app.db
+app.db-shm
+app.db-wal
+blobs/
+
+# 构建产物与缓存
+node_modules/
+.bun-cache/
+.space-build/
+.space-build-cvm/
+client/dist/
+server/dist/
+server/.generated/
+*.tsbuildinfo
+client/.tsbuildinfo.*
+server/.tsbuildinfo.*
+
+# 本地运行记录
+.harness/
+audits/
+DATA-PLAN.md
+icon.*
+.xmds-icon

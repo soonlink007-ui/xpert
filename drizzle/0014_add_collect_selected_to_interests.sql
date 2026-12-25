@@ -1,0 +1,1 @@
+ALTER TABLE interests ADD COLUMN collect_selected INTEGER NOT NULL DEFAULT 1;
